@@ -1,23 +1,30 @@
 {
   "name": "glama-submit",
   "version": "1.0.0",
-  "description": "Bulk-submit all your MCP server repos to glama.ai by pushing glama.json via the GitHub API",
+  "description": "CLI that adds a glama.json to every public MCP server repo you own, via the GitHub Contents API, so glama.ai can list them. Has a read-only --dry-run mode.",
   "type": "module",
   "bin": {
     "glama-submit": "./index.js"
   },
   "scripts": {
     "start": "node index.js",
-    "dry-run": "node index.js --dry-run"
+    "dry-run": "node index.js --dry-run",
+    "test": "node --test test/cli.test.js",
+    "demo": "node examples/try-it-locally.js"
   },
   "keywords": [
     "glama",
+    "glama-ai",
     "mcp",
+    "mcp-server",
     "model-context-protocol",
     "github",
+    "github-api",
     "cli",
     "registry",
-    "submit"
+    "mcp-registry",
+    "submit",
+    "automation"
   ],
   "author": "nirholas",
   "license": "SEE LICENSE IN LICENSE",
@@ -31,5 +38,12 @@
   "homepage": "https://github.com/nirholas/automate-glama-submit#readme",
   "engines": {
     "node": ">=18"
-  }
+  },
+  "files": [
+    "index.js",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "llms.txt"
+  ]
 }

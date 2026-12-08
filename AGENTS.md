@@ -12,10 +12,13 @@ Bulk-submit all your MCP server repos to glama.ai in one command.
 
 ## Repository layout
 
-- `docs/`
-- `README.md`
-- `LICENSE`
-- `package.json`
+- `index.js`: the entire CLI (flag parsing, GitHub API calls, glama.json planning, summary)
+- `test/cli.test.js`: behaviour tests that run the real CLI as a child process
+- `test/helpers.js`: loopback stand-in for the GitHub REST API subset the CLI uses, plus a CLI runner
+- `examples/try-it-locally.js`: narrated demo built on the same helpers
+- `docs/how-it-works.md`: flow, rate limits, exit codes
+- `plugins/glama-submit/`: Claude Code plugin wrapping the CLI
+- `README.md`, `llms.txt`, `llms-full.txt`, `LICENSE`, `package.json`
 
 ## Setup
 
@@ -27,9 +30,12 @@ npm install
 
 | Task | Command |
 |---|---|
+| test | `npm test` |
+| demo (no token) | `npm run demo` |
 | start | `npm start` |
+| preview | `GITHUB_TOKEN=... GITHUB_USERNAME=... npm run dry-run` |
 
-Run the test and lint commands above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
+Never run the CLI without `--dry-run` against github.com while developing: it commits to real repos. Tests and the demo talk to a loopback server through `GITHUB_API_URL` instead. Run the test command above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
 
 ## Conventions
 
