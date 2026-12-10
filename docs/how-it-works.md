@@ -65,4 +65,4 @@ Keywords: `mcp`, `model-context-protocol`, `modelcontextprotocol`, `model contex
 
 ## After submission
 
-Glama typically indexes new repos within 24 hours. Check your listings at [glama.ai/mcp/servers](https://glama.ai/mcp/servers).
+Glama lists new repos after its next crawl of GitHub. Check your listings at [glama.ai/mcp/servers](https://glama.ai/mcp/servers).

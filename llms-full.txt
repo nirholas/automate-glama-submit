@@ -1,10 +1,10 @@
 # glama-submit
 
-> CLI that adds a glama.json to every public MCP server repo you own, through the GitHub Contents API, so glama.ai can list them. Dependency-free Node.js 18+, with a read-only --dry-run mode.
+> CLI that adds a glama.json to every public MCP server repo you own, through the GitHub Contents API, so glama.ai can list them. Dependency-free Node.js 22.20+ (or 24.5+), with a read-only --dry-run mode.
 
 Bulk-submit all your MCP server repos to [glama.ai](https://glama.ai/mcp/servers) in one command.
 
-Glama indexes MCP servers via a `glama.json` file in each repo root. This tool finds every public MCP repo in your GitHub account and commits that file to each one through the GitHub Contents API. It has no dependencies and needs Node.js 18 or newer.
+Glama indexes MCP servers via a `glama.json` file in each repo root. This tool finds every public MCP repo in your GitHub account and commits that file to each one through the GitHub Contents API. It has no dependencies and needs Node.js 22.20 or newer (or 24.5 or newer), the range `engines` declares in `package.json`.
 
 ## Quickstart
 
@@ -12,13 +12,13 @@ Glama indexes MCP servers via a `glama.json` file in each repo root. This tool f
 2. Preview first. A dry run only reads from GitHub and writes nothing:
 
    ```bash
-   GITHUB_TOKEN=ghp_... GITHUB_USERNAME=yourname npx glama-submit --dry-run
+   GITHUB_TOKEN=ghp_... GITHUB_USERNAME=yourname node index.js --dry-run
    ```
 
 3. Submit for real:
 
    ```bash
-   GITHUB_TOKEN=ghp_... GITHUB_USERNAME=yourname npx glama-submit
+   GITHUB_TOKEN=ghp_... GITHUB_USERNAME=yourname node index.js
    ```
 
 Output looks like this (a dry run says `would create` / `would update` and the summary reads `Would create`):
@@ -39,7 +39,7 @@ Try the whole flow with no token and no network writes: `npm run demo` (from a c
 2. Filters for MCP repos (by name, description, or topic containing `mcp` / `model-context-protocol`)
 3. Skips archived and private repos
 4. Commits a `glama.json` to each remaining repo's default branch
-5. Glama crawls GitHub and your repos appear at [glama.ai/mcp/servers](https://glama.ai/mcp/servers) within ~24h
+5. Glama crawls GitHub and your repos lists your repos at [glama.ai/mcp/servers](https://glama.ai/mcp/servers) after its next crawl
 
 ## Options and environment
 

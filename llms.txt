@@ -1,8 +1,8 @@
 # glama-submit
 
-> CLI that adds a glama.json to every public MCP server repo you own, through the GitHub Contents API, so glama.ai can list them. Dependency-free Node.js 18+, with a read-only --dry-run mode.
+> CLI that adds a glama.json to every public MCP server repo you own, through the GitHub Contents API, so glama.ai can list them. Dependency-free Node.js 22.20+ (or 24.5+), with a read-only --dry-run mode.
 
-Run `GITHUB_TOKEN=... GITHUB_USERNAME=... npx glama-submit --dry-run` to preview and drop `--dry-run` to submit. A repo counts as an MCP server when its name, description or topics contain `mcp`, `model-context-protocol`, `modelcontextprotocol` or `model context protocol`. Archived and private repos are skipped. An existing glama.json keeps its other maintainers and fields.
+Clone the repo and run `GITHUB_TOKEN=... GITHUB_USERNAME=... node index.js --dry-run` to preview, then drop `--dry-run` to submit (the npm 1.0.0 release predates the co-maintainer fix, so run from a clone). A repo counts as an MCP server when its name, description or topics contain `mcp`, `model-context-protocol`, `modelcontextprotocol` or `model context protocol`. Archived and private repos are skipped. An existing glama.json keeps its other maintainers and fields.
 
 ## Docs
 

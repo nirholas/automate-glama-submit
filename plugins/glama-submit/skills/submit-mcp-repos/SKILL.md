@@ -5,7 +5,7 @@ description: Bulk-submit a GitHub user's public MCP server repos to the glama.ai
 
 # glama-submit
 
-`index.js` in `nirholas/automate-glama-submit` (bin `glama-submit`; run it from a clone to get the latest behaviour, since the npm release can lag) lists a user's repos through the GitHub API, picks the MCP ones, and writes a `glama.json` to each default branch. Requires Node.js 18 or newer. It has no dependencies.
+`index.js` in `nirholas/automate-glama-submit` (bin `glama-submit`; run it from a clone to get the latest behaviour, since the npm release can lag) lists a user's repos through the GitHub API, picks the MCP ones, and writes a `glama.json` to each default branch. Requires Node.js 22.20 or newer (or 24.5 or newer). It has no dependencies.
 
 ## How it chooses repos
 

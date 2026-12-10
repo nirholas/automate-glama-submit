@@ -1,27 +1,29 @@
 # glama-submit
 
-<!-- three.ws:badges -->
-[![GitHub stars](https://img.shields.io/github/stars/nirholas/automate-glama-submit?style=flat&logo=github)](https://github.com/nirholas/automate-glama-submit/stargazers) [![Last commit](https://img.shields.io/github/last-commit/nirholas/automate-glama-submit?style=flat)](https://github.com/nirholas/automate-glama-submit/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/automate-glama-submit/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/automate-glama-submit/blob/HEAD/AGENTS.md)
-<!-- /three.ws:badges -->
+glama-submit is a Node.js command-line tool that adds a `glama.json` to every public MCP server repo you own, so [glama.ai](https://glama.ai/mcp/servers) can list them, in one command.
 
-
-Bulk-submit all your MCP server repos to [glama.ai](https://glama.ai/mcp/servers) in one command.
-
-Glama indexes MCP servers via a `glama.json` file in each repo root. This tool finds every public MCP repo in your GitHub account and commits that file to each one through the GitHub Contents API. It has no dependencies and needs Node.js 18 or newer.
+Glama indexes MCP servers via a `glama.json` file in each repo root. This tool finds every public MCP repo in your GitHub account and commits that file to each one through the GitHub Contents API. It has no dependencies and needs Node.js 22.20 or newer (or 24.5 or newer), the range `engines` declares in `package.json`.
 
 ## Quickstart
 
 1. Create a [Personal Access Token](https://github.com/settings/tokens/new) with the `public_repo` scope.
-2. Preview first. A dry run only reads from GitHub and writes nothing:
+2. Clone this repo. Run from the clone: the `glama-submit` package on npm is still the 1.0.0 release from before the co-maintainer and exact-login fixes, so `npx glama-submit` does not match this README.
 
    ```bash
-   GITHUB_TOKEN=ghp_... GITHUB_USERNAME=yourname npx glama-submit --dry-run
+   git clone https://github.com/nirholas/automate-glama-submit.git
+   cd automate-glama-submit
    ```
 
-3. Submit for real:
+3. Preview first. A dry run only reads from GitHub and writes nothing:
 
    ```bash
-   GITHUB_TOKEN=ghp_... GITHUB_USERNAME=yourname npx glama-submit
+   GITHUB_TOKEN=ghp_... GITHUB_USERNAME=yourname node index.js --dry-run
+   ```
+
+4. Submit for real:
+
+   ```bash
+   GITHUB_TOKEN=ghp_... GITHUB_USERNAME=yourname node index.js
    ```
 
 Output looks like this (a dry run says `would create` / `would update` and the summary reads `Would create`):
@@ -42,7 +44,7 @@ Try the whole flow with no token and no network writes: `npm run demo` (from a c
 2. Filters for MCP repos (by name, description, or topic containing `mcp` / `model-context-protocol`)
 3. Skips archived and private repos
 4. Commits a `glama.json` to each remaining repo's default branch
-5. Glama crawls GitHub and your repos appear at [glama.ai/mcp/servers](https://glama.ai/mcp/servers) within ~24h
+5. Glama crawls GitHub and lists your repos at [glama.ai/mcp/servers](https://glama.ai/mcp/servers) after its next crawl
 
 ## Options and environment
 
@@ -107,6 +109,40 @@ The tests never touch github.com and never need a token.
 - [How it works](docs/how-it-works.md): detailed walkthrough of the submission flow.
 - [Local demo](examples/try-it-locally.js): dry run, real run and re-run against a local API stand-in.
 - [llms.txt](llms.txt): index for LLM tooling.
+
+## FAQ
+
+### What is a glama.json and why does Glama need it?
+
+Glama lists MCP servers by crawling GitHub for a `glama.json` file in the repo root. The file carries a `$schema` URL and a `maintainers` array of GitHub logins. Per [docs/how-it-works.md](docs/how-it-works.md) there is no submission form: the file is the submission.
+
+### How do I list all my MCP servers on glama.ai at once?
+
+Clone this repo, export `GITHUB_TOKEN` and `GITHUB_USERNAME`, preview with `node index.js --dry-run`, then run `node index.js`. It commits one `glama.json` per MCP repo to each default branch.
+
+### Does it change anything on a dry run?
+
+No. `--dry-run` only reads from the GitHub API and prints `would create` or `would update` per repo. Unknown flags are rejected, so a typo such as `--dryrun` cannot turn a preview into a real run.
+
+### Which repos does it pick?
+
+Public, non-archived repos you own whose name, description or topics contain `mcp`, `model-context-protocol`, `modelcontextprotocol` or `model context protocol`.
+
+### What if a repo already has a glama.json?
+
+If your username is already in `maintainers` (compared case-insensitively) the repo is skipped. If the file exists without it, your username is appended and every other field and maintainer is kept. A file that is not valid JSON is replaced.
+
+### What token scope does it need?
+
+`public_repo` on a classic Personal Access Token, because it writes to public repos. A fine-grained token needs contents write access to those repos. The token is read from the `GITHUB_TOKEN` environment variable only.
+
+### Does it work with GitHub Enterprise Server?
+
+Yes. Set `GITHUB_API_URL` to your server's API base URL (default `https://api.github.com`).
+
+### Can I try it without a token?
+
+Yes. `npm run demo` from a clone starts a local stand-in for the GitHub API and runs the CLI against it. `npm test` does the same with assertions and never touches github.com.
 
 ## License
 
