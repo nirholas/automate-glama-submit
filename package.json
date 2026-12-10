@@ -37,7 +37,7 @@
   },
   "homepage": "https://github.com/nirholas/automate-glama-submit#readme",
   "engines": {
-    "node": ">=18"
+    "node": "^22.20.0 || >=24.5.0"
   },
   "files": [
     "index.js",
